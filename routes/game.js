@@ -67,8 +67,11 @@ router.post('/guess', async (req, res) => {
 
     let nextGame = null;
     let locked = false;
+    let answer = null;
 
     if (isGameOver) {
+      answer = round.word;
+
       const sessionRes = await pool.query(`
         UPDATE sessions SET games_played = games_played + 1
         WHERE id = $1 RETURNING games_played, unlocked
@@ -90,14 +93,14 @@ router.post('/guess', async (req, res) => {
       }
     }
 
-    res.json({ result, is_win: isWin, is_game_over: isGameOver, next_game: nextGame, locked });
+    res.json({ result, is_win: isWin, is_game_over: isGameOver, answer, next_game: nextGame, locked });
   } catch (err) {
     console.error(err);
     res.status(500).json({ status: 'error', message: err.message });
   }
 });
-/* TODO en front
 
+/* TODO en front
 router.post('/session/unlock', async (req, res) => {
   try {
     const { session_id } = req.body;
