@@ -1,0 +1,28 @@
+name: Deploy backend to EC2
+
+on:
+  push:
+    branches: [main]
+ 
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+ 
+    steps:
+      - name: SSH y desplegar
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd ~/wordle-api
+            git pull origin main
+            docker build -t wordle-api .
+            docker stop wordle-api || true
+            docker rm wordle-api || true
+            docker run -d --name wordle-api \
+              --env-file .env \
+              -p 3001:3001 \
+              --restart unless-stopped \
+              wordle-api
