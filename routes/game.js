@@ -100,16 +100,4 @@ router.post('/guess', async (req, res) => {
   }
 });
 
-/* TODO en front
-router.post('/session/unlock', async (req, res) => {
-  try {
-    const { session_id } = req.body;
-    await pool.query(`UPDATE sessions SET unlocked = true WHERE id = $1`, [session_id]);
-    res.json({ status: 'ok' });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ status: 'error', message: err.message });
-  }
-});
-*/
 module.exports = router;
