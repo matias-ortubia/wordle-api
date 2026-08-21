@@ -49,9 +49,7 @@ router.post('/guess', async (req, res) => {
       return res.status(400).json({ status: 'error', message: 'Esta partida ya terminó' });
     }
 
-    const test = "hábil";
-
-    const result = compareGuess(normalizeEs(guess), normalizeEs(test));
+    const result = compareGuess(normalizeEs(guess), normalizeEs(round.word));
     const isWin = result.every(r => r === 'correct');
     const newAttempts = [...round.attempts, { guess, result }];
     const isGameOver = isWin || newAttempts.length >= 6;
