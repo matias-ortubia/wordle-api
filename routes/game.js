@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../db');
-const { GAMES_LIMIT, pickRandomWord, compareGuess } = require('../lib/gameLogic');
+const { GAMES_LIMIT, pickRandomWord, compareGuess, normalizeEs } = require('../lib/gameLogic');
 
 router.post('/session', async (req, res) => {
   try {
@@ -49,7 +49,9 @@ router.post('/guess', async (req, res) => {
       return res.status(400).json({ status: 'error', message: 'Esta partida ya terminó' });
     }
 
-    const result = compareGuess(guess.toLowerCase(), round.word);
+    const test = "hábil";
+
+    const result = compareGuess(normalizeEs(guess), normalizeEs(test));
     const isWin = result.every(r => r === 'correct');
     const newAttempts = [...round.attempts, { guess, result }];
     const isGameOver = isWin || newAttempts.length >= 6;
